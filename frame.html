@@ -1,0 +1,30 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>TMKW-Frame 绕过WeChat</title>
+        <meta charset="utf-8">
+        <script>
+            window.onload = () => {
+                tmkw.src = location.hash.replace('#', '')
+            }
+            window.addEventListener('hashchange', () => {
+                tmkw.src = location.hash.replace('#', '')
+            })
+        </script>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            iframe#tmkw {
+                width: 100vw;
+                height: 100vh;
+                border: none;
+            }
+        </style>
+    </head>
+    <body>
+        <iframe id="tmkw" src=""></iframe>
+    </body>
+</html>

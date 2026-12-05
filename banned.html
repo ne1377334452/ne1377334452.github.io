@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <link rel="icon" href=".\favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+    <title>您的账号被封禁</title>
+    <style>
+        @keyframes turning {
+            0% {
+                transform: scale(0);
+                -webkit-transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+                -webkit-transform: scale(1);
+            }
+        }
+        @-webkit-keyframes turning {
+            0% {
+                transform: scale(0);
+                -webkit-transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+                -webkit-transform: scale(1);
+            }
+        }
+        body {
+            font-family: 'ZCOOL KuaiLe';
+            background-color: darkred;
+            color: white;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        * {
+            margin: 0;
+            outline: none;
+            touch-action: pan-x pan-y;
+        }
+        div#main {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        img {
+            filter: grayscale(100%);
+            -webkit-filter: grayscale(100%);
+        }
+        div.button {
+            display: block;
+            width: 75vw;
+            height: 5vh;
+            background-color: red;
+            color: white;
+            font-size: 200%;
+            margin-top: 15px;
+            border: 1px solid red;
+            border-radius: 50px;
+            -webkit-border-radius: 50px;
+            line-height: 5vh;
+            animation: turning 0.5s;
+            -webkit-animation: turning 0.5s;
+        }
+        div.button:hover {
+            background-color: white;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <center><img src=".\imgs\gou.png"></center>
+        <h2 align="center">检测到您疑似作弊</h2>
+        <h2 align="center">现已将您封禁处理</h2>
+        <center><div class="button" onclick="localStorage.clear();location.href='./'">清空游戏数据</div></center>
+    </div>
+</body>
+</html>
