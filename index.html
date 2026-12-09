@@ -303,8 +303,9 @@
                     '666开到隐藏款了', '我怎么打赢复活赛了', '滚木。', '迷你世界破解版。', 
                     '现在不止小狗升天了', '你说你有点难踹。', '小狗大战僵尸。']
         var logo = ['dog1.jpg', 'dog2.jpg', 'dog3.jpg', 'dog4.jpg', 
-                    'dog5.jpg', 'dog6.jpg', 'gou.png', 'shi.png',
-                    'shezhi.png', 'daoju.png', 'zhanglang.png']
+                    'dog5.jpg', 'dog6.jpg', 'dog7.jpg', 'dog8.jpg', 
+                    'dog9.jpg', 'gou.png', 'shi.png', 'shezhi.png', 
+                    'daoju.png', 'zhanglang.png']
         var sjawa = (a) => { a.innerText = title[Math.floor(Math.random() * title.length)] }
         var gtawa = (a) => { a.src = './imgs/' + logo[Math.floor(Math.random() * logo.length)] }
 
@@ -592,7 +593,7 @@
     </div>
     <div id="main" style="display:none">
         <center><img class="logo" src=".\imgs\gou.png" onclick="gtawa(this)" style="animation:turning 0.5s"></center>
-        <h1 align="center" onclick="sjawa(this)">踹™狗窝 v12.0</h1>
+        <h1 align="center" onclick="sjawa(this)">踹™狗窝 v12.1</h1>
         <span><center>为保证您的游戏体验 请用竖屏游玩</center></span>
         <span><center>注：游戏内容纯属虚构 仅供娱乐</center></span>
         <center><div class="button" onclick="main.style.display='none';game.style.display='block';bgm.play();play('classic')">经典模式</div></center>
@@ -626,7 +627,9 @@
             <option value=".\imgs\gou.png">原装小狗</option>
             <option value=".\imgs\daoju.png">一个飞机</option>
             <option value=".\imgs\zhanglang.png">广东双马尾</option>
-            <option value=".\imgs\shelker.jpg">小可</option>
+            <option value=".\imgs\dog7.jpg">棉花糖？</option>
+            <option value=".\imgs\dog8.jpg">代号“好运”</option>
+            <option value=".\imgs\dog9.jpg">小可</option>
         </select></h3>
         <h3 align="center">黑白怀旧版狗头 <input type="button" value="开启" onclick="mocogray('on')"> <input type="button" value="关闭" onclick="mocogray('off')"></h3>
         <h3 align="center">指数级增长 <input type="button" value="开启" onclick="ybdt=1"> <input type="button" value="关闭" onclick="ybdt=0"></h3>
