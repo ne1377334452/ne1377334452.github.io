@@ -254,11 +254,46 @@
         }
     </style>
     <script>
-        // 游戏初始化
+        // 游戏初始化：第一部分
+        let gstatus = '初始化第一部分'
         window.onload = () => {
             if (localStorage.getItem('isBanned') == 1) {
                 window.location.href = './banned.html'
+            } else {
+                try {
+                    init()
+                } catch (e) {
+                    ereport(e)
+                }
             }
+        }
+        let sysj = 30
+        let cs = 0
+        let csmoco = 0
+        let csyounger = 0
+        let isjxst = 0
+        let jsq
+        let ybdt = 0
+        let awasj = 30
+        var tl = ['空气', '废墟', '公厕', '茅坑', '遗迹', '鼻屎', '垃圾堆', '垃圾桶', '大象屎', 
+            '蟑螂屎', '老鼠洞', '蚂蚁窝', '烂墙角', '废品', '化粪池', '臭脚皮', '通风管', '烂皮鞋', 
+            '碎酒瓶', '牙膏皮', '大便', '铅笔屑', '橡皮泥', '鲱鱼罐头', '臭鸡蛋', '陨石坑', '黑煤球', 
+            '压缩文件', '烂花盆', '输入文本', '烟雾', '孤儿院', '垃圾场', '蜈蚣', '屁', '毛', '大街', 
+            '油漆桶', '牙签', '烂泥', '烂尾楼', '蜘蛛网', '蛋壳', '指甲', '滚木', '牛屎', '空调外机', 
+            '蜘蛛丝', '蓝纹奶酪', '红烧榴莲', '清蒸袜子', '豆汁', '腋汁', '美国守护', '苏联反制', '起泡胶']
+        var title = ['小狗给我升天吧！', '请输入文本。', '多点几下有惊喜。', 
+                    '666开到隐藏款了', '我怎么打赢复活赛了', '滚木。', '迷你世界破解版。', 
+                    '现在不止小狗升天了', '你说你有点难踹。', '小狗大战僵尸。']
+        var logo = ['dog1.jpg', 'dog2.jpg', 'dog3.jpg', 'dog4.jpg', 
+                    'dog5.jpg', 'dog6.jpg', 'dog7.jpg', 'dog8.jpg', 
+                    'dog9.jpg', 'gou.png', 'shi.png', 'shezhi.png', 
+                    'daoju.png', 'zhanglang.png']
+        var sjawa = (a) => { a.innerText = title[Math.floor(Math.random() * title.length)] }
+        var gtawa = (a) => { a.src = './imgs/' + logo[Math.floor(Math.random() * logo.length)] }
+
+        // 游戏初始化：第二部分
+        function init() {
+            gstatus = '初始化第二部分'
             if (top != window) {
                 top.location.href = './'
             }
@@ -284,30 +319,8 @@
             bgmmoco.volume = 0.1
             bzs.volume = 0.25
             updatelog2.showModal()
+            gstatus = '初始化完成'
         }
-        let sysj = 30
-        let cs = 0
-        let csmoco = 0
-        let csyounger = 0
-        let isjxst = 0
-        let jsq
-        let ybdt = 0
-        let awasj = 30
-        var tl = ['空气', '废墟', '公厕', '茅坑', '遗迹', '鼻屎', '垃圾堆', '垃圾桶', '大象屎', 
-            '蟑螂屎', '老鼠洞', '蚂蚁窝', '烂墙角', '废品', '化粪池', '臭脚皮', '通风管', '烂皮鞋', 
-            '碎酒瓶', '牙膏皮', '大便', '铅笔屑', '橡皮泥', '鲱鱼罐头', '臭鸡蛋', '陨石坑', '黑煤球', 
-            '压缩文件', '烂花盆', '输入文本', '烟雾', '孤儿院', '垃圾场', '蜈蚣', '屁', '毛', '大街', 
-            '油漆桶', '牙签', '烂泥', '烂尾楼', '蜘蛛网', '蛋壳', '指甲', '滚木', '牛屎', '空调外机', 
-            '蜘蛛丝', '蓝纹奶酪', '红烧榴莲', '清蒸袜子', '豆汁', '腋汁', '美国守护', '苏联反制', '起泡胶']
-        var title = ['小狗给我升天吧！', '请输入文本。', '多点几下有惊喜。', 
-                    '666开到隐藏款了', '我怎么打赢复活赛了', '滚木。', '迷你世界破解版。', 
-                    '现在不止小狗升天了', '你说你有点难踹。', '小狗大战僵尸。']
-        var logo = ['dog1.jpg', 'dog2.jpg', 'dog3.jpg', 'dog4.jpg', 
-                    'dog5.jpg', 'dog6.jpg', 'dog7.jpg', 'dog8.jpg', 
-                    'dog9.jpg', 'gou.png', 'shi.png', 'shezhi.png', 
-                    'daoju.png', 'zhanglang.png']
-        var sjawa = (a) => { a.innerText = title[Math.floor(Math.random() * title.length)] }
-        var gtawa = (a) => { a.src = './imgs/' + logo[Math.floor(Math.random() * logo.length)] }
 
         // 主菜单：经典模式 & 更多玩法：极限速通 + 道具模式
         function play(mode) {
@@ -582,6 +595,12 @@
                     }
                     break
             }
+        }
+
+        // 错误报告
+        function ereport(e) {
+            alert('游戏在运行时出现了错误！\n\n·错误发生点：'+gstatus+'\n·错误报告：'+e.toString()+'\n\n如果您看不懂错误报告，请联系原作者 B站@玉川罢 以获得解决方法。\n点击确定会重新加载游戏。')
+            location.reload()
         }
     </script>
 </head>
