@@ -612,7 +612,7 @@
     </div>
     <div id="main" style="display:none">
         <center><img class="logo" src=".\imgs\gou.png" onclick="gtawa(this)" style="animation:turning 0.5s"></center>
-        <h1 align="center" onclick="sjawa(this)">踹™狗窝 v12.2</h1>
+        <h1 align="center" onclick="sjawa(this)">踹™狗窝 v12.3</h1>
         <span><center>为保证您的游戏体验 请用竖屏游玩</center></span>
         <span><center>注：游戏内容纯属虚构 仅供娱乐</center></span>
         <center><div class="button" onclick="main.style.display='none';game.style.display='block';bgm.play();play('classic')">经典模式</div></center>
@@ -634,6 +634,10 @@
             <option value="green">菜狗绿</option>
             <option value="blue">天空蓝</option>
             <option value="pink">樱花粉</option>
+        </select></h3>
+        <h3 align="center">游戏语言(重启) <select onchange="location.href='.\\'+this.value+'.html'">
+            <option value="index" selected>汉语（普通话）</option>
+            <option value="doumenese">粤语（斗门）</option>
         </select></h3>
         <center><span><b>飞狗模式设置（仅飞狗模式有效）</b></span></center>
         <h3 align="center">狗头种类 <select onchange="gouwomoco.src=this.value">
